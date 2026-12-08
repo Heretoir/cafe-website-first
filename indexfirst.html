@@ -1,0 +1,155 @@
+<canvas id="scene"></canvas>
+
+<div class="overlay">
+  <header>
+    <span class="logo">WHISPER &amp; CRUMB</span>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#beans">Coffee Beans</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <p class="tag">CREAM CAFÉ · LATTE &amp; PATISSERIE</p>
+    <h1>Soft Cream.<br>Sweet Little Pour.</h1>
+    <p class="desc">
+      Inspired by the gentle charm of Kirby Cafe in a calm cream-and-latte world.
+      Click the cup to lift a latte drop, or scroll down to inspect our 3D menu craft.
+    </p>
+    <div class="actions">
+      <a href="#menu" class="btn">Explore 3D Menu</a>
+      <span class="hint">Click the cup to lift a drop</span>
+    </div>
+  </main>
+
+  <!-- INTERACTIVE 3D MENU SECTION -->
+  <section id="menu" class="section menu-section">
+    <p class="section-tag">CURATED MENU · 6 SIGNATURE ITEMS</p>
+    <h2>Interactive 3D Menu</h2>
+    <p class="section-sub">
+      Select any item below to load its 3D model. Drag to rotate, and hover over individual layers
+      (strawberries, cream, sponge, or espresso) to reveal our craft ratios &amp; farm origins.
+    </p>
+
+    <div class="menu-layout">
+      <!-- 6 Menu Items -->
+      <div class="menu-list" id="menuList">
+        <button class="menu-item active" data-item="cake">
+          <div>
+            <span class="item-cat">PATISSERIE</span>
+            <h3>Japanese Strawberry Cake</h3>
+            <p>Layered sponge, chilled 42% Hokkaido cream &amp; high-bench strawberries.</p>
+          </div>
+          <span class="price">$7.50</span>
+        </button>
+
+        <button class="menu-item" data-item="latte">
+          <div>
+            <span class="item-cat">SIGNATURE COFFEE</span>
+            <h3>Waddle Cream Latte</h3>
+            <p>18g double espresso, silky microfoam &amp; hand-poured foam art.</p>
+          </div>
+          <span class="price">$5.80</span>
+        </button>
+
+        <button class="menu-item" data-item="tart">
+          <div>
+            <span class="item-cat">SEASONAL TART</span>
+            <h3>Uji Matcha Cloud Tart</h3>
+            <p>Crisp butter crust, stone-ground matcha ganache &amp; vanilla cream puff.</p>
+          </div>
+          <span class="price">$6.90</span>
+        </button>
+
+        <button class="menu-item" data-item="pancake">
+          <div>
+            <span class="item-cat">WARM KITCHEN</span>
+            <h3>Honey Soufflé Pancake</h3>
+            <p>Slow-steamed airy soufflé stack, cultured butter &amp; wildflower honey.</p>
+          </div>
+          <span class="price">$8.20</span>
+        </button>
+
+        <button class="menu-item" data-item="pourover">
+          <div>
+            <span class="item-cat">FILTER BAR</span>
+            <h3>Yirgacheffe Hand Drip</h3>
+            <p>1:15 brew ratio, jasmine aroma, white peach &amp; clean citrus finish.</p>
+          </div>
+          <span class="price">$5.40</span>
+        </button>
+
+        <button class="menu-item" data-item="parfait">
+          <div>
+            <span class="item-cat">CHILLED GLASS</span>
+            <h3>Starlight Berry Parfait</h3>
+            <p>Milk pudding, fresh berry compote, sponge cubes &amp; whipped cream.</p>
+          </div>
+          <span class="price">$7.90</span>
+        </button>
+      </div>
+
+      <!-- 3D Inspector Box -->
+      <div class="inspector-box">
+        <div class="inspector-top">
+          <span id="activeTitle">Japanese Strawberry Cake</span>
+          <span class="drag-note">Drag to rotate · Hover parts</span>
+        </div>
+        <canvas id="menuCanvas"></canvas>
+
+        <!-- Hover Tooltip Card with Farmer/Origin Photo -->
+        <div id="partTooltip" class="part-tooltip hidden">
+          <img id="tooltipImg" src="" alt="Origin &amp; Craft" />
+          <div class="tooltip-body">
+            <span id="tooltipPart" class="tooltip-part">STRAWBERRY</span>
+            <h4 id="tooltipHeading">Tochigi High-Bench Greenhouse</h4>
+            <p id="tooltipDesc">Hand-picked at dawn by Mr. Kenji Sato at 92% ripeness.</p>
+            <span id="tooltipRatio" class="tooltip-ratio">Origin: Nasu Highlands, Japan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTY COFFEE BEANS SECTION -->
+  <section id="beans" class="section">
+    <p class="section-tag">HOUSE ROASTERY · ORIGIN NOTES</p>
+    <h2>Our Specialty Coffee Varieties</h2>
+    <p class="section-sub">Hover over each bean card to inspect roast ratios and farm provenance.</p>
+
+    <div class="beans-grid">
+      <div class="bean-card">
+        <span class="badge">Espresso Base · 60% Blend</span>
+        <h3>Brazil Fazenda Ambiental</h3>
+        <p>Pulped natural yellow bourbon with toasted hazelnut, milk chocolate, and low acidity.</p>
+        <div class="bean-hover-detail">
+          <strong>Origin &amp; Ratio:</strong> Mogiana, 1,250m · Roasted medium (14.5% dev) · 18g dose → 36g yield in 28s.
+        </div>
+      </div>
+
+      <div class="bean-card">
+        <span class="badge">Aromatic Component · 40% Blend</span>
+        <h3>Ethiopia Worka Sakaro</h3>
+        <p>Washed heirloom varietal bringing bergamot blossom, honeyed sweetness, and silky body.</p>
+        <div class="bean-hover-detail">
+          <strong>Origin &amp; Ratio:</strong> Gedeb, Yirgacheffe, 2,150m · Light-medium roast · Adds floral lift to milk.
+        </div>
+      </div>
+
+      <div class="bean-card">
+        <span class="badge">Single-Origin Filter</span>
+        <h3>Colombia El Paraíso Pink Bourbon</h3>
+        <p>Anaerobic thermal-shock lot bursting with ripe strawberry, cream soda, and caramel.</p>
+        <div class="bean-hover-detail">
+          <strong>Origin &amp; Ratio:</strong> Cauca, 1,950m · Brewed at 92°C · 15g coffee : 225ml water (1:15).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="visit" class="footer">
+    <span>WHISPER &amp; CRUMB CAFÉ</span>
+    <span>Open Daily · 09:00 – 22:00 · Cream, Cake &amp; Specialty Roast</span>
+  </footer>
+</div>s
