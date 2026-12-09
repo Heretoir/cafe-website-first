@@ -207,6 +207,14 @@
   let dropProgress = 0;
   let dropOrigin = new THREE.Vector3(0, 0.58, 0);
 
+  let cupClickCount = 0;
+  let espressoActive = false;
+
+  function setEspressoMode(enabled) {
+    espressoActive = enabled;
+    document.body.classList.toggle('espresso-mode', enabled);
+  }
+
   const heroRaycaster = new THREE.Raycaster();
   const heroPointer = new THREE.Vector2();
 
@@ -225,6 +233,12 @@
       dropProgress = 0;
       dropMesh.position.copy(dropOrigin);
       dropMesh.visible = true;
+
+      cupClickCount += 1;
+      if (cupClickCount >= 6) {
+        cupClickCount = 0;
+        setEspressoMode(!espressoActive);
+      }
     }
   });
 
@@ -480,10 +494,8 @@
     currentShowcaseGroup.add(plate);
 
     if (type === 'cake') {
-      /* 1. ANIMAL CROSSING STRAWBERRY CAKE (.GLB) */
       loadGlbCake(currentShowcaseGroup, CAKE_GLB_URL);
     } else if (type === 'latte') {
-      /* 2. WADDLE CREAM LATTE */
       const mug = new THREE.Mesh(
         new THREE.LatheGeometry(profilePoints, 64),
         new THREE.MeshStandardMaterial({ color: 0xfaf6f0, roughness: 0.3 })
@@ -514,7 +526,6 @@
       });
       currentShowcaseGroup.add(foam);
     } else if (type === 'tart') {
-      /* 3. UJI MATCHA MONT BLANC TART */
       const crustInfo = {
         part: 'BUTTER TART SHELL',
         heading: 'Cultured Butter Pate Sucrée',
@@ -582,7 +593,6 @@
       registerPart(topDot, matchaInfo);
       currentShowcaseGroup.add(topDot);
     } else if (type === 'pancake') {
-      /* 4. HONEY SOUFFLÉ PANCAKE */
       const pInfo = {
         part: 'SOUFFLÉ PANCAKE STACK',
         heading: 'Low-Heat Covered Griddle Soufflé',
@@ -721,7 +731,6 @@
         currentShowcaseGroup.add(mint);
       });
     } else if (type === 'pourover') {
-      /* 5. YIRGACHEFFE HAND DRIP */
       const glassInfo = {
         part: 'BOROSILICATE GLASS',
         heading: 'Thin-Walled Tasting Vessel (220ml)',
@@ -801,7 +810,6 @@
       currentShowcaseGroup.add(rippleSurface);
       activeLiquidMesh = rippleSurface;
     } else if (type === 'parfait') {
-      /* 6. HOKKAIDO MILK PARFAIT */
       const glass = new THREE.Mesh(
         new THREE.CylinderGeometry(0.72, 0.44, 1.25, 48, 1, true),
         new THREE.MeshStandardMaterial({
