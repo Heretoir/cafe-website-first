@@ -13,6 +13,52 @@ body {
   background: #fbf7f2;
   color: #4a3525;
   overflow-x: hidden;
+  transition: background-color 0.45s ease, color 0.4s ease;
+}
+
+body.espresso-mode {
+  background: #24140c;
+  color: #faefe3;
+}
+
+body.espresso-mode .logo,
+body.espresso-mode h1,
+body.espresso-mode h2,
+body.espresso-mode #activeTitle,
+body.espresso-mode .menu-item h3,
+body.espresso-mode .tooltip-body h4,
+body.espresso-mode .bean-card h3,
+body.espresso-mode .bean-hover-detail {
+  color: #faefe3;
+}
+
+body.espresso-mode nav a,
+body.espresso-mode .desc,
+body.espresso-mode .section-sub,
+body.espresso-mode .menu-item p,
+body.espresso-mode .bean-card p,
+body.espresso-mode .footer,
+body.espresso-mode .hint,
+body.espresso-mode .drag-note {
+  color: #dcc4ab;
+}
+
+body.espresso-mode .menu-item,
+body.espresso-mode .inspector-box,
+body.espresso-mode .bean-card,
+body.espresso-mode .part-tooltip {
+  background: rgba(49, 29, 19, 0.92);
+  border-color: rgba(250, 239, 227, 0.16);
+}
+
+body.espresso-mode .menu-item.active {
+  background: #422618;
+  border-color: #e59d5c;
+}
+
+body.espresso-mode .price {
+  background: #3a2114;
+  color: #faefe3;
 }
 
 #scene {
@@ -142,7 +188,6 @@ h2 {
   margin-bottom: 28px;
 }
 
-/* Menu + 3D Inspector Layout */
 .menu-layout {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -220,7 +265,6 @@ h2 {
   white-space: nowrap;
 }
 
-/* 3D Inspector Box */
 .inspector-box {
   pointer-events: auto;
   position: relative;
@@ -266,7 +310,6 @@ h2 {
   cursor: grabbing;
 }
 
-/* Hover Tooltip with Farmer/Craft Photo */
 .part-tooltip {
   position: absolute;
   bottom: 16px;
@@ -330,7 +373,6 @@ h2 {
   color: #8c6249;
 }
 
-/* Specialty Coffee Beans */
 .beans-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
